@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yay! You Said YES! 💖</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #a18cd1, #fad0c4);
+      background-size: 400% 400%;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      animation: gradientBG 10s ease infinite;
+    }
+    
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    
+    .celebration {
+      text-align: center;
+      color: white;
+      z-index: 10;
+      position: relative;
+      padding: 40px;
+      background: rgba(255, 105, 180, 0.2);
+      border-radius: 30px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      animation: popIn 1s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+    }
+    
+    @keyframes popIn {
+      0% { transform: scale(0); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    
+    h1 {
+      font-size: 4rem;
+      margin-bottom: 30px;
+      text-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      animation: textGlow 2s infinite alternate;
+    }
+    
+    @keyframes textGlow {
+      from { text-shadow: 0 0 20px #ff4081; }
+      to { text-shadow: 0 0 30px #ff80ab, 0 0 40px #ff4081; }
+    }
+    
+    p {
+      font-size: 1.8rem;
+      margin-bottom: 40px;
+      max-width: 600px;
+    }
+    
+    .big-heart {
+      font-size: 8rem;
+      margin: 30px 0;
+      animation: heartbeat 1.5s infinite, rotate 10s linear infinite;
+      display: inline-block;
+    }
+    
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+    
+    @keyframes rotate {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+   
+   
+    
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+    
+    .floating-hearts {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+    
+    .floating-hearts div {
+      position: absolute;
+      font-size: 40px;
+      opacity: 0.7;
+      animation: floatUp 15s linear infinite;
+    }
+    
+    @keyframes floatUp {
+      0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      90% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100px) rotate(720deg);
+        opacity: 0;
+      }
+    }
+    
+    .message {
+      background: rgba(255, 255, 255, 0.9);
+      color: #ff4081;
+      padding: 20px;
+      border-radius: 20px;
+      margin-top: 30px;
+      font-size: 1.5rem;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+    
+    @media (max-width: 768px) {
+      h1 { font-size: 2.5rem; }
+      p { font-size: 1.3rem; }
+      .big-heart { font-size: 5rem; }
+      .celebration { padding: 20px; margin: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating hearts -->
+  <div class="floating-hearts" id="heartsContainer"></div>
+  
+  <div class="celebration">
+    <h1><i class="fas fa-heart"></i> YAAAY! <i class="fas fa-heart"></i></h1>
+    <div class="big-heart">💖</div>
+    <p>I KNEW YOU'D SAY YES! YOU'VE MADE ME THE HAPPIEST PERSON IN THE WORLD! 🥰</p>
+    
+    <div class="message">
+      <p>Get ready for the most amazing Valentine's Day ever! ❤️</p>
+      
+    </div>
+    
+    <button onclick="moreCelebration()" style="
+      margin-top: 30px;
+      padding: 15px 40px;
+      font-size: 1.5rem;
+      background: linear-gradient(45deg, #ff4081, #ff80ab);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      font-weight: bold;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+      transition: transform 0.3s;
+    ">
+      MORE CELEBRATION! 🎉
+    </button>
+  </div>
+
+  <script>
+    // Create floating hearts
+    function createHearts() {
+      const container = document.getElementById('heartsContainer');
+      const heartCount = 30;
+      const hearts = ['❤️', '💖', '💕', '💗', '💓', '💞', '💝'];
+      
+      for (let i = 0; i < heartCount; i++) {
+        const heart = document.createElement('div');
+        heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+        
+        const left = Math.random() * 100;
+        const size = Math.random() * 30 + 20;
+        const duration = Math.random() * 20 + 10;
+        const delay = Math.random() * 5;
+        
+        heart.style.left = `${left}%`;
+        heart.style.fontSize = `${size}px`;
+        heart.style.animationDuration = `${duration}s`;
+        heart.style.animationDelay = `${delay}s`;
+        
+        container.appendChild(heart);
+      }
+    }
+    
+    // Celebration function
+    function moreCelebration() {
+      // Create explosion of hearts
+      for (let i = 0; i < 100; i++) {
+        setTimeout(() => {
+          const heart = document.createElement('div');
+          heart.innerHTML = '💖';
+          heart.style.position = 'fixed';
+          heart.style.fontSize = '30px';
+          heart.style.left = `${Math.random() * 100}%`;
+          heart.style.top = `${Math.random() * 100}%`;
+          heart.style.zIndex = '1000';
+          heart.style.animation = `floatUp 5s linear forwards`;
+          
+          document.body.appendChild(heart);
+          
+          // Remove after animation
+          setTimeout(() => heart.remove(), 5000);
+        }, i * 30);
+      }
+      
+      // Play sound
+      const audio = new Audio('https://assets.mixkit.co/sfx/preview/mixkit-happy-crowd-laugh-464.mp3');
+      audio.volume = 0.4;
+      audio.play().catch(e => console.log("Audio error:", e));
+      
+      // Change background color temporarily
+      document.body.style.animation = 'none';
+      document.body.style.background = 'linear-gradient(-45deg, #ff0000, #ffff00, #00ff00, #00ffff, #0000ff, #ff00ff)';
+      document.body.style.backgroundSize = '1200% 1200%';
+      
+      setTimeout(() => {
+        document.body.style.animation = 'gradientBG 3s ease infinite';
+      }, 2000);
+    }
+    
+    // Initialize
+    document.addEventListener('DOMContentLoaded', function() {
+      createHearts();
+      
+      // Auto celebration after 1 second
+      setTimeout(moreCelebration, 1000);
+      
+      // Play celebration sound
+      const audio = new Audio('https://assets.mixkit.co/sfx/preview/mixkit-winning-chimes-2015.mp3');
+      audio.volume = 0.5;
+      audio.play().catch(e => console.log("Audio error:", e));
+    });
+  </script>
+</body>
+</html>
